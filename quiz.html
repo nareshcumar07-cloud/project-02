@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - GameLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" data-testid="navbar">
+    <div class="nav-brand" data-testid="nav-brand">GameLearn</div>
+    <div class="nav-menu">
+      <a href="/house.html" class="nav-link" data-testid="nav-house">My House</a>
+      <a href="/quiz.html" class="nav-link active" data-testid="nav-quiz">Quiz</a>
+      <a href="/shop.html" class="nav-link" data-testid="nav-shop">Shop</a>
+      <a href="/friends.html" class="nav-link" data-testid="nav-friends">Friends</a>
+      <a href="/leaderboard.html" class="nav-link" data-testid="nav-leaderboard">Leaderboard</a>
+      <a href="/dashboard.html" class="nav-link" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile.html" class="nav-link" data-testid="nav-profile">Profile</a>
+    </div>
+    <div class="nav-actions">
+      <div class="coin-display" data-testid="coin-display">
+        <span class="coin-icon">🪙</span>
+        <span id="coinCount" data-testid="coin-count">0</span>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-button">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="quizStart" data-testid="quiz-start">
+      <h1 data-testid="quiz-start-title">Start a New Quiz</h1>
+      <div class="quiz-form" data-testid="quiz-form">
+        <label for="quizTopic" data-testid="quiz-topic-label">Quiz Topic</label>
+        <input type="text" id="quizTopic" data-testid="quiz-topic-input" placeholder="e.g., JavaScript, History, Science">
+        <button class="btn-primary" onclick="startQuiz()" data-testid="start-quiz-button">Generate Quiz</button>
+      </div>
+    </div>
+
+    <div id="quizContainer" style="display: none;" data-testid="quiz-container">
+      <div class="quiz-header" data-testid="quiz-header">
+        <h2 id="quizTitle" data-testid="quiz-title">Quiz</h2>
+        <div class="quiz-progress" data-testid="quiz-progress">
+          Question <span id="currentQuestion" data-testid="current-question">1</span> of <span id="totalQuestions" data-testid="total-questions">5</span>
+        </div>
+      </div>
+
+      <div class="question-card" data-testid="question-card">
+        <h3 id="questionText" data-testid="question-text"></h3>
+        <div id="optionsContainer" data-testid="options-container"></div>
+        <button class="btn-primary" id="nextButton" onclick="nextQuestion()" data-testid="next-question-button">Next Question</button>
+      </div>
+    </div>
+
+    <div id="quizResults" style="display: none;" data-testid="quiz-results">
+      <h1 data-testid="results-title">Quiz Complete!</h1>
+      <div class="results-card" data-testid="results-card">
+        <div class="result-score" data-testid="result-score">
+          <span id="scoreText" data-testid="score-text"></span>
+        </div>
+        <div class="result-coins" data-testid="result-coins">
+          <span class="coin-icon">🪙</span>
+          <span id="coinsEarned" data-testid="coins-earned">0</span> Coins Earned!
+        </div>
+        <div id="answersReview" data-testid="answers-review"></div>
+        <button class="btn-primary" onclick="location.reload()" data-testid="take-another-quiz-button">Take Another Quiz</button>
+        <button class="btn-secondary" onclick="window.location.href='/house.html'" data-testid="back-to-house-button">Back to House</button>
+      </div>
+    </div>
+
+    <div id="loadingMessage" style="display: none;" data-testid="loading-message">
+      <div class="loading-spinner" data-testid="loading-spinner"></div>
+      <p data-testid="loading-text">Generating your quiz...</p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/quiz.js"></script>
+</body>
+</html>

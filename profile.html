@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - GameLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" data-testid="navbar">
+    <div class="nav-brand" data-testid="nav-brand">GameLearn</div>
+    <div class="nav-menu">
+      <a href="/house.html" class="nav-link" data-testid="nav-house">My House</a>
+      <a href="/quiz.html" class="nav-link" data-testid="nav-quiz">Quiz</a>
+      <a href="/shop.html" class="nav-link" data-testid="nav-shop">Shop</a>
+      <a href="/friends.html" class="nav-link" data-testid="nav-friends">Friends</a>
+      <a href="/leaderboard.html" class="nav-link" data-testid="nav-leaderboard">Leaderboard</a>
+      <a href="/dashboard.html" class="nav-link" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile.html" class="nav-link active" data-testid="nav-profile">Profile</a>
+    </div>
+    <div class="nav-actions">
+      <div class="coin-display" data-testid="coin-display">
+        <span class="coin-icon">🪙</span>
+        <span id="coinCount" data-testid="coin-count">0</span>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-button">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 data-testid="profile-title">My Profile</h1>
+    
+    <div class="profile-card" data-testid="profile-card">
+      <div class="profile-header" data-testid="profile-header">
+        <div class="profile-avatar" id="profileAvatar" data-testid="profile-avatar"></div>
+        <div class="profile-info" data-testid="profile-info">
+          <h2 id="profileUsername" data-testid="profile-username"></h2>
+          <p id="profileEmail" data-testid="profile-email"></p>
+        </div>
+      </div>
+
+      <div class="profile-stats" data-testid="profile-stats">
+        <div class="stat-item" data-testid="stat-coins">
+          <span class="stat-label">Total Coins</span>
+          <span class="stat-value" id="statCoins" data-testid="stat-coins-value">0</span>
+        </div>
+        <div class="stat-item" data-testid="stat-wins">
+          <span class="stat-label">Battle Wins</span>
+          <span class="stat-value" id="statWins" data-testid="stat-wins-value">0</span>
+        </div>
+        <div class="stat-item" data-testid="stat-quizzes">
+          <span class="stat-label">Quizzes Completed</span>
+          <span class="stat-value" id="statQuizzes" data-testid="stat-quizzes-value">0</span>
+        </div>
+        <div class="stat-item" data-testid="stat-level">
+          <span class="stat-label">Skill Level</span>
+          <span class="stat-value" id="statLevel" data-testid="stat-level-value">Beginner</span>
+        </div>
+      </div>
+
+      <div class="profile-edit" data-testid="profile-edit">
+        <h3 data-testid="edit-profile-title">Edit Profile</h3>
+        <div class="form-group">
+          <label for="editAvatar" data-testid="edit-avatar-label">Change Avatar</label>
+          <select id="editAvatar" data-testid="edit-avatar-select">
+            <option value="gamer">Gamer</option>
+            <option value="student">Student</option>
+            <option value="robot">Robot</option>
+            <option value="wizard">Wizard</option>
+            <option value="explorer">Explorer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editSkillLevel" data-testid="edit-skill-level-label">Change Skill Level</label>
+          <select id="editSkillLevel" data-testid="edit-skill-level-select">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="expert">Expert</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="updateProfile()" data-testid="update-profile-button">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

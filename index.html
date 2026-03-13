@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamified Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card" data-testid="auth-card">
+      <h1 class="auth-title" data-testid="auth-title">Welcome to GameLearn</h1>
+      <p class="auth-subtitle" data-testid="auth-subtitle">Learn, Play, Earn & Build Your Dream House</p>
+      
+      <div class="auth-tabs" data-testid="auth-tabs">
+        <button class="tab-button active" data-testid="login-tab" onclick="showLogin()">Login</button>
+        <button class="tab-button" data-testid="signup-tab" onclick="showSignup()">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form" data-testid="login-form">
+        <div class="form-group">
+          <label for="loginEmail" data-testid="login-email-label">Email</label>
+          <input type="email" id="loginEmail" data-testid="login-email-input" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-testid="login-password-label">Password</label>
+          <input type="password" id="loginPassword" data-testid="login-password-input" required>
+        </div>
+        <button type="submit" class="btn-primary" data-testid="login-submit-button">Login</button>
+        <div class="error-message" id="loginError" data-testid="login-error-message"></div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="auth-form" style="display: none;" data-testid="signup-form">
+        <div class="form-group">
+          <label for="signupUsername" data-testid="signup-username-label">Username</label>
+          <input type="text" id="signupUsername" data-testid="signup-username-input" required>
+        </div>
+        <div class="form-group">
+          <label for="signupEmail" data-testid="signup-email-label">Email</label>
+          <input type="email" id="signupEmail" data-testid="signup-email-input" required>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword" data-testid="signup-password-label">Password</label>
+          <input type="password" id="signupPassword" data-testid="signup-password-input" required>
+        </div>
+        <div class="form-group">
+          <label for="skillLevel" data-testid="signup-skill-level-label">Skill Level</label>
+          <select id="skillLevel" data-testid="signup-skill-level-select">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="expert">Expert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-testid="avatar-selection-label">Choose Your Avatar</label>
+          <div class="avatar-grid" data-testid="avatar-grid">
+            <div class="avatar-option" data-avatar="gamer" data-testid="avatar-gamer" onclick="selectAvatar('gamer')">
+              <div class="avatar-icon">🎮</div>
+              <span>Gamer</span>
+            </div>
+            <div class="avatar-option" data-avatar="student" data-testid="avatar-student" onclick="selectAvatar('student')">
+              <div class="avatar-icon">📚</div>
+              <span>Student</span>
+            </div>
+            <div class="avatar-option" data-avatar="robot" data-testid="avatar-robot" onclick="selectAvatar('robot')">
+              <div class="avatar-icon">🤖</div>
+              <span>Robot</span>
+            </div>
+            <div class="avatar-option" data-avatar="wizard" data-testid="avatar-wizard" onclick="selectAvatar('wizard')">
+              <div class="avatar-icon">🧙</div>
+              <span>Wizard</span>
+            </div>
+            <div class="avatar-option" data-avatar="explorer" data-testid="avatar-explorer" onclick="selectAvatar('explorer')">
+              <div class="avatar-icon">🗺️</div>
+              <span>Explorer</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-testid="house-selection-label">Choose Your House</label>
+          <div class="house-grid" data-testid="house-grid">
+            <div class="house-option" data-house="modern" data-testid="house-modern" onclick="selectHouse('modern')">
+              <div class="house-icon">🏢</div>
+              <span>Modern House</span>
+            </div>
+            <div class="house-option" data-house="wooden" data-testid="house-wooden" onclick="selectHouse('wooden')">
+              <div class="house-icon">🏡</div>
+              <span>Wooden Cabin</span>
+            </div>
+            <div class="house-option" data-house="futuristic" data-testid="house-futuristic" onclick="selectHouse('futuristic')">
+              <div class="house-icon">🏙️</div>
+              <span>Futuristic</span>
+            </div>
+            <div class="house-option" data-house="castle" data-testid="house-castle" onclick="selectHouse('castle')">
+              <div class="house-icon">🏰</div>
+              <span>Fantasy Castle</span>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" data-testid="signup-submit-button">Create Account</button>
+        <div class="error-message" id="signupError" data-testid="signup-error-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

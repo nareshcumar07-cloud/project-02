@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - GameLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar" data-testid="navbar">
+    <div class="nav-brand" data-testid="nav-brand">GameLearn</div>
+    <div class="nav-menu">
+      <a href="/house.html" class="nav-link" data-testid="nav-house">My House</a>
+      <a href="/quiz.html" class="nav-link" data-testid="nav-quiz">Quiz</a>
+      <a href="/shop.html" class="nav-link" data-testid="nav-shop">Shop</a>
+      <a href="/friends.html" class="nav-link" data-testid="nav-friends">Friends</a>
+      <a href="/leaderboard.html" class="nav-link" data-testid="nav-leaderboard">Leaderboard</a>
+      <a href="/dashboard.html" class="nav-link active" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile.html" class="nav-link" data-testid="nav-profile">Profile</a>
+    </div>
+    <div class="nav-actions">
+      <div class="coin-display" data-testid="coin-display">
+        <span class="coin-icon">🪙</span>
+        <span id="coinCount" data-testid="coin-count">0</span>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-button">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 data-testid="dashboard-title">Progress Dashboard</h1>
+    
+    <div class="dashboard-grid" data-testid="dashboard-grid">
+      <div class="chart-card" data-testid="daily-chart-card">
+        <h2 data-testid="daily-chart-title">Daily Progress (Last 7 Days)</h2>
+        <canvas id="dailyChart" data-testid="daily-chart"></canvas>
+      </div>
+
+      <div class="chart-card" data-testid="monthly-chart-card">
+        <h2 data-testid="monthly-chart-title">Monthly Progress (Last 30 Days)</h2>
+        <canvas id="monthlyChart" data-testid="monthly-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

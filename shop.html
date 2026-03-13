@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - GameLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" data-testid="navbar">
+    <div class="nav-brand" data-testid="nav-brand">GameLearn</div>
+    <div class="nav-menu">
+      <a href="/house.html" class="nav-link" data-testid="nav-house">My House</a>
+      <a href="/quiz.html" class="nav-link" data-testid="nav-quiz">Quiz</a>
+      <a href="/shop.html" class="nav-link active" data-testid="nav-shop">Shop</a>
+      <a href="/friends.html" class="nav-link" data-testid="nav-friends">Friends</a>
+      <a href="/leaderboard.html" class="nav-link" data-testid="nav-leaderboard">Leaderboard</a>
+      <a href="/dashboard.html" class="nav-link" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile.html" class="nav-link" data-testid="nav-profile">Profile</a>
+    </div>
+    <div class="nav-actions">
+      <div class="coin-display" data-testid="coin-display">
+        <span class="coin-icon">🪙</span>
+        <span id="coinCount" data-testid="coin-count">0</span>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-button">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 data-testid="shop-title">House Items Shop</h1>
+    <p data-testid="shop-subtitle">Purchase items to decorate your house</p>
+
+    <div class="shop-grid" id="shopItems" data-testid="shop-grid">
+      <!-- Items will be loaded here -->
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/shop.js"></script>
+</body>
+</html>

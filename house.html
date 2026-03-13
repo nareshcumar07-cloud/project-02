@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My House - GameLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+</head>
+<body>
+  <nav class="navbar" data-testid="navbar">
+    <div class="nav-brand" data-testid="nav-brand">GameLearn</div>
+    <div class="nav-menu">
+      <a href="/house.html" class="nav-link active" data-testid="nav-house">My House</a>
+      <a href="/quiz.html" class="nav-link" data-testid="nav-quiz">Quiz</a>
+      <a href="/shop.html" class="nav-link" data-testid="nav-shop">Shop</a>
+      <a href="/friends.html" class="nav-link" data-testid="nav-friends">Friends</a>
+      <a href="/leaderboard.html" class="nav-link" data-testid="nav-leaderboard">Leaderboard</a>
+      <a href="/dashboard.html" class="nav-link" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile.html" class="nav-link" data-testid="nav-profile">Profile</a>
+    </div>
+    <div class="nav-actions">
+      <div class="coin-display" data-testid="coin-display">
+        <span class="coin-icon">🪙</span>
+        <span id="coinCount" data-testid="coin-count">0</span>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-testid="logout-button">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="house-header" data-testid="house-header">
+      <h1 data-testid="house-title">Welcome to Your House!</h1>
+      <p data-testid="house-subtitle">Customize your space by purchasing items from the shop</p>
+    </div>
+
+    <div class="house-view" id="houseView" data-testid="house-view">
+      <div class="house-background" id="houseBackground" data-testid="house-background">
+        <div class="avatar-character" id="avatar" data-testid="avatar-character">
+          <span class="avatar-display" id="avatarDisplay" data-testid="avatar-display"></span>
+        </div>
+        <div id="houseItems" data-testid="house-items"></div>
+      </div>
+    </div>
+
+    <div class="house-actions" data-testid="house-actions">
+      <button class="btn-secondary" onclick="window.location.href='/shop.html'" data-testid="go-to-shop-button">
+        🛒 Visit Shop
+      </button>
+      <button class="btn-secondary" onclick="window.location.href='/quiz.html'" data-testid="take-quiz-button">
+        📝 Take Quiz
+      </button>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/house.js"></script>
+</body>
+</html>
